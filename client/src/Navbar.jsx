@@ -13,24 +13,13 @@ export default function Navbar() {
 
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
-    const isGuest = localStorage.getItem('isGuest');
-
-    // Jodi real user thake ar guest na hoy, tokhon user set koro
-    if (storedUser && !isGuest) {
+    if (storedUser) {
       try {
         const parsedUser = JSON.parse(storedUser);
-        if (parsedUser && parsedUser.name) {
-          setUser(parsedUser);
-        } else {
-          setUser(null);
-        }
-      } catch (error) {
-        setUser(null);
-      }
-    } else {
-      setUser(null);
-    }
-
+        const displayName = parsedUser.name ? parsedUser.name : 'Student';
+        setUser({ ...parsedUser, displayName });
+      } catch (error) { setUser(null); }
+    } else { setUser(null); }
     document.body.setAttribute('data-theme', theme);
   }, [theme, location.pathname]);
 
@@ -44,7 +33,6 @@ export default function Navbar() {
   const handleLogoutClick = () => setShowLogoutModal(true);
 
   const confirmLogout = () => {
-    localStorage.removeItem('token');
     localStorage.removeItem('user');
     localStorage.removeItem('isGuest');
     setUser(null);
@@ -67,7 +55,6 @@ export default function Navbar() {
           </Link>
 
           <div className="nav-links">
-            {/* PRODUCT DROPDOWN */}
             <div className="dropdown" onMouseEnter={() => setIsProductOpen(true)} onMouseLeave={() => setIsProductOpen(false)}>
               <span className="dropdown-trigger">Product ▾</span>
               {isProductOpen && (
@@ -85,7 +72,6 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* RESOURCES DROPDOWN */}
             <div className="dropdown" onMouseEnter={() => setIsResourcesOpen(true)} onMouseLeave={() => setIsResourcesOpen(false)}>
               <span className="dropdown-trigger">Resources ▾</span>
               {isResourcesOpen && (
@@ -108,27 +94,27 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <Link to="/pricing">Pricing</Link>
+            <Link to="/about">About Us</Link>
           </div>
         </div>
 
         <div className="nav-right">
-          <button onClick={toggleTheme} className="theme-toggle" title="Toggle Theme" style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-main)' }}>
+          <button onClick={toggleTheme} className="theme-toggle" title="Toggle Theme">
             {theme === 'dark' ? <FiSun size={20} /> : <FiMoon size={20} />}
           </button>
 
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-              <span style={{ color: '#0d9488', fontWeight: '600', fontSize: '15px' }}>Hi, {user.name}</span>
+              <span style={{ color: '#0d9488', fontWeight: '600', fontSize: '15px' }}>Hi, {user.displayName}</span>
               {!isInsideApp && <Link to="/dashboard" className="btn-primary" style={{ padding: '8px 20px', fontSize: '14px' }}>Go to Dashboard</Link>}
-              <button onClick={handleLogoutClick} style={{ color: '#ef4444', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', background: 'transparent', border: 'none' }}>
+              <button onClick={handleLogoutClick} style={{ color: '#ef4444', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}>
                 <FiLogOut /> Logout
               </button>
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
               <Link to="/login" className="btn-login">Log in</Link>
-              <Link to="/register" className="btn-primary" style={{ padding: '8px 20px', fontSize: '14px' }}>Get DeadlineGuard free</Link>
+              <Link to="/register" className="btn-primary" style={{ padding: '8px 20px', fontSize: '14px' }}>Sign Up</Link>
             </div>
           )}
         </div>

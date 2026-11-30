@@ -39,13 +39,16 @@ function ScrollToTop() {
 
 const ProtectedRoute = ({ children }) => {
   const user = localStorage.getItem('user');
+  const isGuest = localStorage.getItem('isGuest');
+  
   useEffect(() => {
     const navEntries = window.performance.getEntriesByType("navigation");
     if (navEntries.length > 0 && navEntries[0].type === "reload") {
       window.location.replace('/'); 
     }
   }, []);
-  if (!user) return <Navigate to="/login" replace />;
+
+  if (!user && !isGuest) return <Navigate to="/login" replace />;
   return children;
 };
 
@@ -60,26 +63,14 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
+        {/* ================= PUBLIC ROUTES (No Sidebar) ================= */}
         <Route path="/" element={<><Navbar /><LandingPage /><Footer /></>} />
         <Route path="/login" element={<PublicRoute><Navbar /><Login /><Footer /></PublicRoute>} />
         <Route path="/register" element={<PublicRoute><Navbar /><Register /><Footer /></PublicRoute>} />
-        <Route path="/features" element={<><Navbar /><FeaturesPage /><Footer /></>} />
         <Route path="/demo" element={<><Navbar /><DemoDashboard /><Footer /></>} />
-        
-        <Route path="/about" element={<><Navbar /><AboutUs /><Footer /></>} />
         <Route path="/pricing" element={<><Navbar /><PricingPage /><Footer /></>} />
-        <Route path="/help" element={<><Navbar /><HelpCenter /><Footer /></>} />
-        <Route path="/community" element={<><Navbar /><Community /><Footer /></>} />
-        <Route path="/forum" element={<><Navbar /><Forum /><Footer /></>} />
-        <Route path="/notes" element={<><Navbar /><Notes /><Footer /></>} />
-        <Route path="/privacy" element={<><Navbar /><PrivacyPolicy /><Footer /></>} />
-        <Route path="/terms" element={<><Navbar /><TermsOfService /><Footer /></>} />
-        <Route path="/universities" element={<><Navbar /><ForUniversities /><Footer /></>} />
-        <Route path="/careers" element={<><Navbar /><Careers /><Footer /></>} />
-        <Route path="/study-groups" element={<><Navbar /><StudyGroups /><Footer /></>} />
-        <Route path="/developers" element={<><Navbar /><Developers /><Footer /></>} />
-        <Route path="/reviews" element={<><Navbar /><Reviews /><Footer /></>} />
 
+        {/* ================= PROTECTED APP ROUTES (With Sidebar) ================= */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/my-tasks" element={<MyTasks />} />
@@ -88,6 +79,21 @@ function App() {
           <Route path="/focus" element={<FocusTimer />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/calendar" element={<Calendar />} />
+          
+          {/* Ekhon ei page gulo te Sidebar thakbe */}
+          <Route path="/features" element={<FeaturesPage />} />
+          <Route path="/help" element={<HelpCenter />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/forum" element={<Forum />} />
+          <Route path="/notes" element={<Notes />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/universities" element={<ForUniversities />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/study-groups" element={<StudyGroups />} />
+          <Route path="/developers" element={<Developers />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/about" element={<AboutUs />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
