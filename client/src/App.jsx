@@ -40,14 +40,12 @@ function ScrollToTop() {
 const ProtectedRoute = ({ children }) => {
   const user = localStorage.getItem('user');
   const isGuest = localStorage.getItem('isGuest');
-  
   useEffect(() => {
     const navEntries = window.performance.getEntriesByType("navigation");
     if (navEntries.length > 0 && navEntries[0].type === "reload") {
       window.location.replace('/'); 
     }
   }, []);
-
   if (!user && !isGuest) return <Navigate to="/login" replace />;
   return children;
 };
@@ -63,14 +61,11 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Routes>
-        {/* ================= PUBLIC ROUTES (No Sidebar) ================= */}
         <Route path="/" element={<><Navbar /><LandingPage /><Footer /></>} />
         <Route path="/login" element={<PublicRoute><Navbar /><Login /><Footer /></PublicRoute>} />
         <Route path="/register" element={<PublicRoute><Navbar /><Register /><Footer /></PublicRoute>} />
         <Route path="/demo" element={<><Navbar /><DemoDashboard /><Footer /></>} />
-        <Route path="/pricing" element={<><Navbar /><PricingPage /><Footer /></>} />
 
-        {/* ================= PROTECTED APP ROUTES (With Sidebar) ================= */}
         <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/my-tasks" element={<MyTasks />} />
@@ -79,8 +74,6 @@ function App() {
           <Route path="/focus" element={<FocusTimer />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/calendar" element={<Calendar />} />
-          
-          {/* Ekhon ei page gulo te Sidebar thakbe */}
           <Route path="/features" element={<FeaturesPage />} />
           <Route path="/help" element={<HelpCenter />} />
           <Route path="/community" element={<Community />} />
@@ -94,6 +87,7 @@ function App() {
           <Route path="/developers" element={<Developers />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/pricing" element={<PricingPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

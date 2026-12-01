@@ -267,3 +267,28 @@ button:hover:not(:disabled) {
   background-color: var(--primary-hover);
   box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
 }
+/* Mobile Sidebar */
+.mobile-hamburger { display: none !important; }
+.mobile-close { display: none !important; }
+.mobile-overlay { display: none !important; }
+
+@media (max-width: 768px) {
+  .mobile-hamburger { display: flex !important; }
+  .mobile-close { display: flex !important; }
+  .mobile-overlay { display: block !important; }
+  
+  .sidebar {
+    position: fixed !important;
+    top: 0; left: -280px;
+    height: 100vh;
+    z-index: 1002;
+    transition: left 0.3s ease;
+    width: 260px !important;
+  }
+  
+  .sidebar.mobile-open { left: 0; }
+  
+  .sidebar .text-logo, .sidebar p, .sidebar h2, .sidebar span:not(.sidebar-link span) { display: block !important; }
+  .sidebar-link { justify-content: flex-start !important; padding: 12px !important; }
+  .sidebar-link span { font-size: 16px !important; }
+}
