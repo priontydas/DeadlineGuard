@@ -6,7 +6,7 @@ const fs = require('fs');
 const Note = require('../models/Note');
 const jwt = require('jsonwebtoken');
 
-// Multer Config - Uploads folder e file save hobe
+// Multer Config
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     const dir = './uploads';
@@ -52,8 +52,8 @@ router.post('/', auth, upload.single('file'), async (req, res) => {
     const newNote = new Note({ 
       user: req.user, 
       title, 
-      subject, 
-      content, 
+      subject: subject || 'General',
+      content: content || '',
       fileUrl, 
       fileName 
     });
@@ -73,7 +73,6 @@ router.delete('/:id', auth, async (req, res) => {
     if (!note) return res.status(404).json({ message: 'Note not found' });
     if (note.user.toString() !== req.user) return res.status(401).json({ message: 'Not authorized' });
 
-    // Delete file from uploads folder
     if (note.fileUrl) {
       const filePath = `.${note.fileUrl}`;
       if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
